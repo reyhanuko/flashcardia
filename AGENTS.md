@@ -39,3 +39,14 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Flashcardia rules
+
+- Read docs/BUILD.md before planning.
+- Work on one sprint only. Show a plan and wait for approval before writing code.
+- Android only and offline only.
+- Ask before adding a library that is not listed in docs/BUILD.md.
+- Write tests for answer checking, study options, score, streak and import.
+- Run type checking, lint and tests before saying a task is done.
+- Say what was not tested.
+- Never delete user data during a database update.
