@@ -1,9 +1,10 @@
 import { PixelifySans_400Regular, PixelifySans_700Bold } from '@expo-google-fonts/pixelify-sans';
 import { PressStart2P_400Regular } from '@expo-google-fonts/press-start-2p';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Icon, Squares, T } from '@/components/ui';
@@ -16,6 +17,13 @@ export default function RootLayout() {
   const [loaded, error] = useFonts({ PressStart2P_400Regular, PixelifySans_400Regular, PixelifySans_700Bold });
   const [waiting, setWaiting] = useState(true);
   const ready = loaded || !!error;
+  // Navigation and the window default to white, which shows during screen transitions.
+  const base = t.bg === '#14132B' ? DarkTheme : DefaultTheme;
+  const navTheme = { ...base, colors: { ...base.colors, background: t.bg, card: t.card } };
+
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(t.bg);
+  }, [t.bg]);
 
   useEffect(() => {
     if (!ready) return;
@@ -26,7 +34,7 @@ export default function RootLayout() {
 
   if (!ready) return null;
   return (
-    <>
+    <ThemeProvider value={navTheme}>
       <StatusBar style="auto" />
       {waiting ? (
         <View style={[s.loading, { backgroundColor: t.bg }]}>
@@ -38,7 +46,7 @@ export default function RootLayout() {
       ) : (
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }} />
       )}
-    </>
+    </ThemeProvider>
   );
 }
 
