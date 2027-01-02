@@ -8,6 +8,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Icon, Squares, T } from '@/components/ui';
+import { removeUnusedImages } from '@/lib/images';
 import { fonts, useTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -17,6 +18,7 @@ export default function RootLayout() {
   const [loaded, error] = useFonts({ PressStart2P_400Regular, PixelifySans_400Regular, PixelifySans_700Bold });
   const [waiting, setWaiting] = useState(true);
   const ready = loaded || !!error;
+  useEffect(() => removeUnusedImages(), []);
   // Navigation and the window default to white, which shows during screen transitions.
   const base = t.bg === '#14132B' ? DarkTheme : DefaultTheme;
   const navTheme = { ...base, colors: { ...base.colors, background: t.bg, card: t.card } };

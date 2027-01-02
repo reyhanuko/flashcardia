@@ -7,7 +7,7 @@ export default function Results() {
       <Hero title="18 / 24" sub="First-try score" />
       <Info title="Missed: 6 cards" sub="Listed here for option B" />
       <Button tone="accent" text="Review missed" onPress={() => router.replace('/study')} />
-      <Button text="Back to deck" onPress={() => router.dismissTo('/deck')} />
+      <Button text="Back to deck" onPress={() => router.dismissAll()} />
     </Screen>
   );
 }

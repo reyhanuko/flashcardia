@@ -90,12 +90,12 @@ export function Hero({ title, sub, onPress, tall }: { title: string; sub: string
   );
 }
 
-export function Field({ label, placeholder, value, onChange }: { label?: string; placeholder: string; value?: string; onChange?: (v: string) => void }) {
+export function Field({ label, placeholder, value, onChange, multiline }: { label?: string; placeholder: string; value?: string; onChange?: (v: string) => void; multiline?: boolean }) {
   const t = useTheme();
   return (
     <Box>
       {label && <T bold>{label}</T>}
-      <TextInput accessibilityLabel={label ?? placeholder} placeholder={placeholder} placeholderTextColor={t.muted} defaultValue={onChange ? undefined : value} value={onChange ? value : undefined} onChangeText={onChange} style={[s.input, { color: t.ink }]} />
+      <TextInput multiline={multiline} accessibilityLabel={label ?? placeholder} placeholder={placeholder} placeholderTextColor={t.muted} defaultValue={onChange ? undefined : value} value={onChange ? value : undefined} onChangeText={onChange} style={[s.input, { color: t.ink }]} />
     </Box>
   );
 }

@@ -6,7 +6,7 @@ export default function Leave() {
     <Screen title="Stop studying?">
       <Hero title="3 of 24 done" sub="Your place will be saved" />
       <Button tone="accent" text="Keep studying" onPress={() => router.back()} />
-      <Button text="Save and exit" onPress={() => router.dismissTo('/deck')} />
+      <Button text="Save and exit" onPress={() => router.dismissAll()} />
     </Screen>
   );
 }
