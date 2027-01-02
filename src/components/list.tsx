@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { fonts, useTheme } from '@/theme';
@@ -23,7 +22,7 @@ export function Toolbar({ placeholder, query, onQuery, first, sort, onSort }: To
   );
 }
 
-export function ListItem({ title, sub, favorite, onPress, onLongPress }: { title: string; sub: string; favorite: boolean; onPress?: () => void; onLongPress?: () => void }) {
+export function ListItem({ title, sub, favorite, onPress, onEdit, onDelete }: { title: string; sub: string; favorite: boolean; onPress?: () => void; onEdit: () => void; onDelete: () => void }) {
   const t = useTheme();
   const [fav, setFav] = useState(favorite);
   const action = (icon: IconName, label: string, run: () => void, on?: boolean) => (
@@ -32,15 +31,15 @@ export function ListItem({ title, sub, favorite, onPress, onLongPress }: { title
     </Box>
   );
   return (
-    <Box onPress={onPress} onLongPress={onLongPress} inner={s.line}>
+    <Box onPress={onPress} inner={s.line}>
       <Icon name="deck" />
       <View style={s.text}>
         <T bold>{title}</T>
         <T muted>{sub}</T>
       </View>
       {action('star', 'Favorite', () => setFav(!fav), fav)}
-      {action('edit', 'Edit', () => router.push(sub.includes('cards') ? '/deck-form' : '/card'))}
-      {action('trash', 'Delete', () => router.push('/delete'))}
+      {action('edit', 'Edit', onEdit)}
+      {action('trash', 'Delete', onDelete)}
     </Box>
   );
 }

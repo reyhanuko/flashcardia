@@ -1,7 +1,3 @@
-export const decks = [
-  { name: 'Biology', count: 24, favorite: true },
-  { name: 'Japanese', count: 40, favorite: false },
-];
 export const cards = [
   { front: 'Cell?', kind: 'Text', favorite: true },
   { front: 'Organ', kind: 'Image + text', favorite: false },
